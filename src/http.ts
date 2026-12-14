@@ -63,8 +63,8 @@ function rateLimitMessage(retrySec: number | null, scope: string | undefined | n
   const wait = retrySec ? ` Retry in about ${formatWait(retrySec)}.` : " Wait a minute before retrying.";
   const which = scope === "monthly" ? "monthly request quota" : scope === "per-minute" ? "per-minute rate limit" : "rate limit";
   const upgrade = keyed
-    ? `Plan limits: API Basic 60 req/min, API Pro 300 req/min; upgrade or check usage at ${DEVELOPERS_URL}.`
-    : `The free public endpoint is limited per IP; an API key with its own quota is available at ${DEVELOPERS_URL}.`;
+    ? `Limits: free key 30 req/min, API Basic 60 req/min, API Pro 300 req/min; upgrade or check usage at ${DEVELOPERS_URL}.`
+    : `Get an API key at ${DEVELOPERS_URL}.`;
   return `PolyWeather ${which} reached (HTTP 429).${wait} Do not retry in a loop: data updates about once a minute. ${upgrade}`;
 }
 
@@ -91,17 +91,16 @@ function describeError(res: Response, body: unknown, keyed: boolean): string {
 
   switch (status) {
     case 401:
-      if (code === "login_required") {
-        return (
-          "This station is not part of PolyWeather's free public tier (HTTP 401). " +
-          `Every supported station is available through the API with a POLYWEATHER_API_KEY from ${DEVELOPERS_URL}.`
-        );
-      }
       if (code === "key_revoked") return `Your POLYWEATHER_API_KEY has been revoked (HTTP 401). Create a new key at ${DEVELOPERS_URL} and update your MCP config.`;
-      if (code === "missing_api_key") return `No API key reached PolyWeather (HTTP 401). Set POLYWEATHER_API_KEY in your MCP config; keys are issued at ${DEVELOPERS_URL}.`;
+      if (code === "missing_api_key") return `No API key reached PolyWeather (HTTP 401). Set POLYWEATHER_API_KEY in your MCP config; get a free key with 100 calls at ${DEVELOPERS_URL}.`;
       return `PolyWeather rejected POLYWEATHER_API_KEY (HTTP 401${code ? `, ${code}` : ""}). Check that the full pmw_live_… key is set, or create a new one at ${DEVELOPERS_URL}.`;
-    case 402:
+    case 402: {
+      // trial_exhausted carries the server's own message with the upgrade link: show it as is.
+      const message = field(body, "message");
+      if (message) return `${message} (HTTP 402${code ? `, ${code}` : ""})`;
+      if (code === "trial_exhausted") return `Your 100 free MCP calls have been used (HTTP 402). Upgrade to Basic or Pro at ${DEVELOPERS_URL}.`;
       return `No active PolyWeather API plan on this key's account (HTTP 402, ${code ?? "no_active_api_plan"}). Renew or choose a plan at ${DEVELOPERS_URL}.`;
+    }
     case 403:
       if (code === "ip_not_allowed") {
         return (

@@ -9,21 +9,21 @@
     "source": "github",
     "id": "1496021118"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@polyweathertoday/mcp-server",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "POLYWEATHER_API_KEY",
-          "description": "Optional PolyWeather API key (pmw_live_…) from https://www.polyweather.today/developers. Without it, only the free single-station tool is exposed.",
-          "isRequired": false,
+          "description": "PolyWeather API key (pmw_live_…). Sign up at https://www.polyweather.today/developers for a free key with 100 real-time calls.",
+          "isRequired": true,
           "isSecret": true,
           "format": "string"
         }
