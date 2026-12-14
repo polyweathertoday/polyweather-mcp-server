@@ -1,0 +1,55 @@
+{
+  "name": "@polyweathertoday/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for PolyWeather: airport METARs, runway-sensor temperatures, daily highs and NWS climate data for weather prediction markets.",
+  "license": "MIT",
+  "author": "PolyWeather <dev@polyweather.today>",
+  "homepage": "https://www.polyweather.today/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polyweathertoday/polyweather-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/polyweathertoday/polyweather-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "weather",
+    "metar",
+    "nws",
+    "polymarket",
+    "kalshi",
+    "claude"
+  ],
+  "type": "module",
+  "bin": {
+    "polyweather-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/chmod.mjs",
+    "start": "node dist/index.js",
+    "test": "npm run build && node scripts/smoke.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
