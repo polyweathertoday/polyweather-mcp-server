@@ -112,7 +112,7 @@ await errCase(401, { error: "invalid_api_key" }, {}, /rejected POLYWEATHER_API_K
 await errCase(402, { error: "no_active_api_plan" }, {}, /No active PolyWeather API plan/);
 await errCase(
   402,
-  { error: "trial_exhausted", message: "Your 100 free MCP calls have been used. Upgrade to Basic or Pro at https://www.polyweather.today/developers for unlimited access." },
+  { error: "trial_exhausted", message: "Your 100 free MCP calls have been used. Upgrade to Basic or Pro at https://www.polyweather.today/developers for higher monthly quotas and full API access." },
   {},
   /^Your 100 free MCP calls have been used\. Upgrade to Basic or Pro at https:\/\/www\.polyweather\.today\/developers.*\(HTTP 402, trial_exhausted\)/,
 );
