@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "today.polyweather/mcp-server",
+  "title": "PolyWeather",
+  "description": "Airport METARs, runway-sensor temperatures, daily highs and NWS climate data for weather markets.",
+  "websiteUrl": "https://www.polyweather.today/developers",
+  "repository": {
+    "url": "https://github.com/polyweathertoday/polyweather-mcp-server",
+    "source": "github",
+    "id": "1496021118"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@polyweathertoday/mcp-server",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "POLYWEATHER_API_KEY",
+          "description": "Optional PolyWeather API key (pmw_live_…) from https://www.polyweather.today/developers. Without it, only the free single-station tool is exposed.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

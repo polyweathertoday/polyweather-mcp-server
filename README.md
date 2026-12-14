@@ -97,7 +97,7 @@ Add this to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
 - **No secrets in code.** The key is read only from the `POLYWEATHER_API_KEY` environment variable and sent only as `Authorization: Bearer …` to `https://www.polyweather.today/api/open/v1`. The server refuses redirects, so the key can never be forwarded to another host, and it never appears in tool output or logs.
 - **Loop protection.** Identical calls (same tool and same parameters) within 5 seconds share one upstream request. After an HTTP 429, the server makes no requests until `Retry-After` has passed. PolyWeather data updates about once a minute, so faster polling gains nothing.
 - **Actionable errors.** Responses 401, 402, 403 (including IP-allowlist and plan errors) and 429 become plain-language messages that link to https://www.polyweather.today/developers.
-- **Identifiable traffic.** Every request sends `User-Agent: polyweather-mcp/1.0.0`.
+- **Identifiable traffic.** Every request sends `User-Agent: polyweather-mcp/<version>` (e.g. `polyweather-mcp/1.0.1`).
 
 ## Development
 
@@ -112,6 +112,10 @@ Try it with the MCP Inspector:
 ```bash
 npx @modelcontextprotocol/inspector node dist/index.js
 ```
+
+## MCP Registry
+
+Registry name: `today.polyweather/mcp-server` on the [official MCP Registry](https://registry.modelcontextprotocol.io). The metadata is in [`server.json`](server.json).
 
 ## Related
 

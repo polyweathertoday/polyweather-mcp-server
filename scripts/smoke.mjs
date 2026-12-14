@@ -7,6 +7,19 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 
 const bin = new URL("../dist/index.js", import.meta.url).pathname;
+
+// 0. One version everywhere: package.json, server.json (MCP Registry), the code.
+{
+  const { readFileSync } = await import("node:fs");
+  const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
+  const pkg = read("package.json");
+  const srv = read("server.json");
+  const { VERSION } = await import("../dist/config.js");
+  assert.equal(srv.name, pkg.mcpName, "server.json name must equal package.json mcpName");
+  for (const v of [srv.version, srv.packages[0].version, VERSION]) assert.equal(v, pkg.version);
+  assert.equal(srv.packages[0].identifier, pkg.name);
+  console.log(`ok  version ${pkg.version} consistent; mcpName ${pkg.mcpName}`);
+}
 const baseEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== "POLYWEATHER_API_KEY"));
 
 async function listOverStdio(env) {
@@ -69,7 +82,7 @@ respond = () =>
   const r2 = await pub.callTool({ name: "get_station_public_weather", arguments: { icao: "KLGA" } });
   assert.equal(calls.length, 1, "identical call within 5 s must not hit the network");
   assert.equal(calls[0].url, "https://www.polyweather.today/api/pub/KLGA");
-  assert.equal(calls[0].headers["User-Agent"], "polyweather-mcp/1.0.0");
+  assert.equal(calls[0].headers["User-Agent"], "polyweather-mcp/1.0.1");
   assert.equal(calls[0].headers.Authorization, undefined);
   assert.equal(calls[0].redirect, "error");
   const body = JSON.parse(r1.content[0].text);

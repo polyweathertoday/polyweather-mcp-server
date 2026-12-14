@@ -1,6 +1,7 @@
 {
   "name": "@polyweathertoday/mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "today.polyweather/mcp-server",
   "description": "MCP server for PolyWeather: airport METARs, runway-sensor temperatures, daily highs and NWS climate data for weather prediction markets.",
   "license": "MIT",
   "author": "PolyWeather <dev@polyweather.today>",

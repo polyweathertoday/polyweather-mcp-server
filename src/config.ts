@@ -2,7 +2,7 @@
 // POLYWEATHER_API_KEY, is read from process.env in index.ts and never stored
 // in code, logs or tool output.
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 export const USER_AGENT = `polyweather-mcp/${VERSION}`;
 
 export const SITE = "https://www.polyweather.today";
