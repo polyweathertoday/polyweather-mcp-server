@@ -88,8 +88,8 @@ Add this to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per project):
 
 ## Example prompts
 
-- "Check KNYC current METAR T-group temperature via PolyWeather"
-- "What's the running daily high at KLGA so far today, and when was it set?"
+- "Check KLGA current METAR T-group temperature via PolyWeather"
+- "What's the running daily high at KORD so far today, and when was it set?"
 - "Show the last 30 minutes of runway temperatures at EGLC. Is it still rising?"
 - "Give me the last 6 raw METARs for RJTT and decode the T-groups."
 - "Compare today's NWS preliminary climate report high for KMDW with the METAR 6-hour max."
